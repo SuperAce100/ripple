@@ -19,7 +19,7 @@ export default function ChatMessage({ message }: { message: UIMessage }) {
   return (
     <div key={message.id} className="w-full">
       {message.role === "user" ? (
-        <h2 className="text-foreground text-4xl font-medium tracking-tight px-2 mt-4 w-full">
+        <h2 className="text-foreground text-2xl sm:text-3xl md:text-4xl font-medium tracking-tight px-1 sm:px-2 mt-3 sm:mt-4 w-full break-words">
           {messageText}
         </h2>
       ) : (
