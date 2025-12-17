@@ -30,7 +30,7 @@ export default function GenerativeMessage({ message }: { message: string }) {
   const parts = message.split(/(<react>.*?<\/react>|<think>.*?<\/think>)/s);
   
   return (
-      <div className="w-full text-lg relative flex flex-col gap-4 items-center justify-center">
+      <div className="w-full text-base sm:text-lg relative flex flex-col gap-3 sm:gap-4 items-center justify-center">
         {parts.map((part, index) => {
           if (part.match(/<react>/)) {
             // Extract JSX content from <react> tags (handle both closed and unclosed)
@@ -42,7 +42,7 @@ export default function GenerativeMessage({ message }: { message: string }) {
                 key={index} 
                 jsx={jsx} 
                 isStreaming={true}
-                className="w-full max-w-2xl my-4"
+                className="w-full max-w-full sm:max-w-2xl my-3 sm:my-4"
               />
             );
           } else if (part.match(/<think>/)) {

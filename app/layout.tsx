@@ -25,8 +25,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
+      <head>
+        <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+      </head>
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <div className="flex flex-col items-center justify-center h-screen w-screen bg-gradient-to-br from-card to-primary/10">
+        <div className="flex flex-col items-center justify-center min-h-svh w-full bg-gradient-to-br from-card to-primary/10">
           {children}
         </div>
         <Analytics />

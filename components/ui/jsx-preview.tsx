@@ -93,7 +93,7 @@ function JSXPreview({ jsx, isStreaming = false, ...props }: JSXPreviewProps) {
       components={parserComponents}
       jsx={processedJsx}
       {...props}
-      className="w-full [&>div]:bg-transparent"
+      className="w-full overflow-x-auto [&>div]:bg-transparent"
     />
   );
 }
