@@ -18,9 +18,10 @@ export default function Chat() {
       }),
     []
   );
-  const { messages, sendMessage, isLoading } = useChat({
+  const { messages, sendMessage, status } = useChat({
     transport,
   });
+  const isLoading = status === "submitted" || status === "streaming";
 
   const handleInputChange = (event: React.ChangeEvent<HTMLInputElement>) => {
     setInput(event.target.value);
