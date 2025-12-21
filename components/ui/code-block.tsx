@@ -54,7 +54,7 @@ function CodeBlockCode({
   }, [code, language, theme])
 
   const classNames = cn(
-    "w-full overflow-x-auto text-[13px] [&>pre]:px-4 [&>pre]:py-4",
+    "w-full overflow-x-auto text-[11px] sm:text-[13px] [&>pre]:px-3 sm:[&>pre]:px-4 [&>pre]:py-3 sm:[&>pre]:py-4",
     className
   )
 
