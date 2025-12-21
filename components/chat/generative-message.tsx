@@ -7,16 +7,16 @@ function Thinking({ children }: { children: React.ReactNode }) {
 
     return <div className="w-full"></div>
 
-    return <Accordion type="single" collapsible className="w-full px-4 rounded-2xl border-primary/20 border hover:border-primary/60">
+    return <Accordion type="single" collapsible className="w-full px-3 sm:px-4 rounded-2xl border-primary/20 border hover:border-primary/60">
       <AccordionItem
         value="thinking" >
       <AccordionTrigger className="w-full">
-        <div className="flex items-center gap-2 w-full text-md">
-          <Brain className="w-5 h-5 text-primary" />
+        <div className="flex items-center gap-2 w-full text-sm sm:text-md">
+          <Brain className="w-4 h-4 sm:w-5 sm:h-5 text-primary" />
           <span className="">Thinking...</span>
         </div>
       </AccordionTrigger>
-      <AccordionContent className="max-h-96 overflow-y-auto pb-4">
+      <AccordionContent className="max-h-64 sm:max-h-96 overflow-y-auto pb-4">
         {children}
       </AccordionContent>
       </AccordionItem>
@@ -30,7 +30,7 @@ export default function GenerativeMessage({ message }: { message: string }) {
   const parts = message.split(/(<react>.*?<\/react>|<think>.*?<\/think>)/s);
   
   return (
-      <div className="w-full text-lg relative flex flex-col gap-4 items-center justify-center">
+      <div className="w-full text-sm sm:text-base md:text-lg relative flex flex-col gap-3 sm:gap-4 items-center justify-center">
         {parts.map((part, index) => {
           if (part.match(/<react>/)) {
             // Extract JSX content from <react> tags (handle both closed and unclosed)
@@ -42,7 +42,7 @@ export default function GenerativeMessage({ message }: { message: string }) {
                 key={index} 
                 jsx={jsx} 
                 isStreaming={true}
-                className="w-full max-w-2xl my-4"
+                className="w-full max-w-2xl my-2 sm:my-4"
               />
             );
           } else if (part.match(/<think>/)) {
